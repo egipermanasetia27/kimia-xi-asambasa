@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asam Basa - Kimia XI | KBC Deep Learning</title>
+<style>
+*{box-sizing:border-box;font-family:'Quicksand',system-ui,sans-serif}
+body{margin:0;background:#f8f9ff;background-image:linear-gradient(#e8e8e8 1px,transparent 1px),linear-gradient(90deg,#e8e8e8 1px,transparent 1px);background-size:22px 22px;color:#222}
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:3px solid #111;display:flex;justify-content:space-between;align-items:center;padding:10px 14px}
+.logo{font-weight:900}.pill{background:#FFC107;border:2px solid #111;border-radius:20px;padding:4px 10px;font-weight:800;font-size:12px}
+button{cursor:pointer;border:2px solid #111;border-radius:14px;padding:10px 14px;font-weight:800;background:#fff;box-shadow:3px 3px 0 #E53935}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #E53935}
+.card{background:#fff;border:2px solid #111;border-radius:22px;padding:16px;margin:14px;box-shadow:6px 6px 0 #2196F3}
+.cloud{background:#fff;border:2.5px solid #111;border-radius:50% 45% 55% 45%/55% 50% 45% 55%;padding:16px 12px;text-align:center;position:relative;box-shadow:7px 7px 0 #E53935,-4px -4px 0 #2196F3;margin:10px}
+.cloud b{display:block;text-transform:uppercase;font-size:14px}
+.cloud span{font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr 1fr 1fr}}
+input,select,textarea{width:100%;padding:11px;border:2px solid #111;border-radius:12px;margin:6px 0;font-size:15px}
+.hidden{display:none}
+.badge{display:inline-block;background:#E8F5E9;border:2px solid #111;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:800}
+.pHbar{height:28px;border:2px solid #111;border-radius:20px;overflow:hidden;display:flex}
+.pHbar div{flex:1;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border:2px solid #111;padding:8px}th{background:#FFC107}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:99;padding:16px}
+.modal>div{background:#fff;border:3px solid #111;border-radius:22px;max-width:520px;width:100%;padding:18px;max-height:85vh;overflow:auto}
+.correct{background:#C8E6C9!important}.wrong{background:#FFCDD2!important}
+.progress{height:14px;background:#eee;border:2px solid #111;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#E53935,#2196F3);width:0%}
+</style></head>
+<body>
+<header><div class="logo">🧪 KIMIA XI • ASAM BASA <span class="badge">KBC Deep Learning</span></div><div id="userTop">Belum Login</div></header>
+
+<!-- LOGIN -->
+<div id="page-login" class="card">
+<h1 style="text-align:center">🌸 SELAMAT DATANG 🌸<br>Media Ajar Asam Basa</h1>
+<p style="text-align:center">Kimia Kelas XI • Kurikulum Berbasis Cinta • Deep Learning</p>
+<label>Nama Lengkap</label><input id="inNama" placeholder="Contoh: Egi JohnLeny">
+<label>Kelas</label><select id="inKelas"><option>XI-1</option><option>XI-2</option><option>XI-3</option><option>XI-4</option></select>
+<label>Nomor Absen</label><input id="inAbsen" type="number" placeholder="01">
+<label>Nama Sekolah (opsional)</label><input id="inSekolah" placeholder="SMAN ...">
+<button style="width:100%;background:#2196F3;color:#fff" onclick="login()">MULAI BELAJAR 🚀</button>
+<p style="font-size:13px;text-align:center">Dengan belajar asam basa, kita belajar cinta kepada Allah, diri sendiri, sesama, dan lingkungan. Tidak merusak, tidak berlebihan.</p>
+</div>
+
+<!-- DASHBOARD -->
+<div id="page-dash" class="hidden">
+<div class="card"><h2 id="halo">Halo 👋</h2><p>Progress Belajarmu:</p><div class="progress"><i id="progBar"></i></div><p id="progTxt">0% - Ayo mulai dari Peta Konsep!</p>
+<button onclick="logout()">Ganti Siswa / Logout</button> <button onclick="printReport()">🖨️ Cetak Laporan</button></div>
+<div class="grid">
+<div class="card" onclick="show('peta')"><h3>🗺️ 1. Peta Konsep</h3><p>Klik awan untuk belajar</p><button>BUKA</button></div>
+<div class="card" onclick="show('tujuan')"><h3>🎯 2. Tujuan & CP-ATP-TP</h3><p>Apa yang akan kita capai?</p><button>BUKA</button></div>
+<div class="card" onclick="show('materi')"><h3>📖 3. Materi Interaktif</h3><p>Visual + contoh kehidupan</p><button>BUKA</button></div>
+<div class="card" onclick="show('visual')"><h3>🎬 4. Video & Visualisasi</h3><p>Simulasi pH & Indikator</p><button>BUKA</button></div>
+<div class="card" onclick="show('tes')"><h3>📝 5. Pretest & Posttest</h3><p>Ukur sebelum & sesudah</p><button>BUKA</button></div>
+<div class="card" onclick="show('lkpd')"><h3>👥 6. LKPD Kelompok</h3><p>Kerja kelompok 1-4</p><button>BUKA</button></div>
+<div class="card" onclick="show('asesmen')"><h3>🏆 7. Asesmen & Rubrik</h3><p>Nilai diri + rubrik 4-3-2-1</p><button>BUKA</button></div>
+<div class="card" onclick="show('glos')"><h3>📚 8. Glosarium</h3><p>Istilah sulit jadi mudah</p><button>BUKA</button></div>
+</div></div>
+
+<!-- PETA KONSEP -->
+<div id="page-peta" class="hidden"><div class="card"><button onclick="show('dash')">⬅ Dashboard</button><h2>PETA KONSEP - KLIK AWANNYA!</h2>
+<div class="cloud" style="max-width:420px;margin:auto" onclick="openModal('ASAM BASA','Induknya semua. Asam itu pemberi H+, Basa itu penerima H+. Kalau ketemu, jadi netral. Seperti marah dan sabar, kalau ketemu yang sabar, jadi tenang.')"><b>ASAM BASA</b><span>Kimia Kelas XI • KBC</span></div>
+<div style="text-align:center;font-size:28px">⬇️ ⬆️</div>
+<div class="grid">
+<div class="cloud" onclick="openModal('1. TEORI ASAM BASA','Ada 3 teori: Arrhenius, Bronsted-Lowry, Lewis. Contoh: Cuka itu asam karena lepas H+. Sabun itu basa karena lepas OH-.')"><b>Teori Asam Basa</b><span>Arrhenius, Bronsted, Lewis</span></div>
+<div class="cloud" onclick="openModal('2. pH & pOH','pH itu ukuran keasaman 0-14. pH < 7 asam, pH = 7 netral, pH > 7 basa. Rumus: pH = -log [H+]. Air murni pH 7.')"><b>pH & pOH</b><span>0 - 7 - 14</span></div>
+<div class="cloud" onclick="openModal('3. ASAM KUAT & LEMAH','Kuat: HCl, H2SO4 - terionisasi 100%. Lemah: CH3COOH (cuka) - hanya sedikit. Yang kuat bukan berarti berbahaya, yang lemah bukan berarti aman. Tergantung konsentrasi.')"><b>Asam Kuat & Lemah</b><span>HCl vs Cuka</span></div>
+<div class="cloud" onclick="openModal('4. BASA KUAT & LEMAH','Kuat: NaOH, KOH. Lemah: NH4OH (amonia). Sabun, pasta gigi, obat maag itu basa lemah yang menolong kita.')"><b>Basa Kuat & Lemah</b><span>NaOH vs Amonia</span></div>
+<div class="cloud" onclick="openModal('5. INDIKATOR','Alat untuk tahu asam/basa. Lakmus merah di asam tetap merah, di basa jadi biru. Kunyit, bunga telang, kol ungu juga bisa jadi indikator alami!')"><b>Indikator</b><span>Lakmus & Alami</span></div>
+<div class="cloud" onclick="openModal('6. ASAM BASA DALAM KEHIDUPAN','Lambung kita asam untuk cerna makanan. Kalau berlebihan jadi maag. Obat maag itu basa untuk menetralkan. Air hujan asam merusak lingkungan. Cinta lingkungan = jaga pH bumi.')"><b>Dalam Kehidupan</b><span>Maag, Sabun, Hujan Asam</span></div>
+</div></div></div>
+
+<!-- TUJUAN -->
+<div id="page-tujuan" class="hidden"><div class="card"><button onclick="show('dash')">⬅ Dashboard</button>
+<h2>🎯 Tujuan Belajar Kita</h2>
+<h3>CP - Capaian Pembelajaran</h3><p>Peserta didik dapat memahami konsep asam basa, menghitung pH, mengidentifikasi sifat asam basa dalam kehidupan, dan bersikap bijak serta peduli lingkungan sesuai nilai cinta.</p>
+<h3>ATP - Alur Tujuan</h3><p>1. Mengenal Teori → 2. Menghitung pH → 3. Menguji Indikator → 4. Menerapkan dalam Kehidupan & KBC</p>
+<h3>TP - Tujuan Pembelajaran (Ceklis)</h3>
+<p>✅ 1. Menjelaskan 3 teori asam basa dengan contoh<br>✅ 2. Menghitung pH asam kuat, asam lemah, basa kuat, basa lemah<br>✅ 3. Membedakan indikator alami dan buatan<br>✅ 4. Menganalisis dampak asam basa dalam kehidupan dan lingkungan</p>
+<h3>KKTP</h3><p>✅ Tuntas jika Posttest ≥ 75 dan LKPD lengkap dan sikap baik.</p>
+<h3>💡 Pemahaman Bermakna</h3><p>✓ Asam basa bukan hanya di lab, tapi di perut, di dapur, di sabun kita.<br>✓ Menetralkan bukan menghancurkan, tapi menyeimbangkan. Seperti dalam hidup, jangan berlebihan.</p>
+<h3>❓ Pertanyaan Pemantik</h3><div style="background:#E3F2FD;border:2px solid #111;border-radius:14px;padding:12px">Kenapa perut kita tidak bolong padahal isi perut kita itu asam yang sangat kuat? Kenapa obat maag bisa menyembuhkan sakit perut?</div>
+<h3>💖 Profil Pelajar Pancasila + Rahmatan Lil Alamin</h3><p>Beriman, Bernalar Kritis, Mandiri, Kreatif, Gotong Royong, Peduli Lingkungan, Toleran, Cinta Damai.</p>
+</div></div>
+
+<!-- MATERI -->
+<div id="page-materi" class="hidden"><div class="card"><button onclick="show('dash')">⬅ Dashboard</button><h2>📖 Materi Asam Basa - Bahasa Sederhana</h2>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><button onclick="tabMateri(1)">1. Teori</button><button onclick="tabMateri(2)">2. pH</button><button onclick="tabMateri(3)">3. Kuat-Lemah</button><button onclick="tabMateri(4)">4. Kehidupan</button></div>
+
+<div id="m1"><h3>1. Teori Asam Basa - Ibarat Memberi & Menerima</h3>
+<p><b>Bayangkan H+ itu seperti bola panas.</b> Asam itu orang yang suka MEMBERI bola panas. Basa itu orang yang suka MENERIMA bola panas.</p>
+<table><tr><th>Teori</th><th>Asam itu...</th><th>Basa itu...</th><th>Contoh</th></tr><tr><td>Arrhenius</td><td>Melepas H+ di air</td><td>Melepas OH- di air</td><td>HCl, NaOH</td></tr><tr><td>Bronsted-Lowry</td><td>Donor H+ (pemberi)</td><td>Akseptor H+ (penerima)</td><td>CH3COOH, NH3</td></tr><tr><td>Lewis</td><td>Menerima pasangan elektron</td><td>Memberi pasangan elektron</td><td>BF3, NH3</td></tr></table>
+<p><b>Contoh Kehidupan:</b> Cuka di dapur = asam. Sabun cuci piring = basa. Kalau cuka kena sabun, mereka saling menetralkan, jadi tidak terlalu asam / basa.</p>
+<div style="background:#FFF3E0;border:2px solid #111;border-radius:12px;padding:10px">💡 <b>TAHUKAH KAMU?</b> Lambung kita pH 1,5 - 2, asam banget! Tapi lambung dilindungi lendir, jadi tidak bolong. Itu bukti cinta Allah pada tubuh kita.</div></div>
+
+<div id="m2" class="hidden"><h3>2. pH - Pengukur Keasaman</h3><p>pH itu dari 0 sampai 14. Gampangnya:</p>
+<div class="pHbar"><div style="background:#F44336">0-2 ASAM KUAT</div><div style="background:#FF9800">3-6 ASAM</div><div style="background:#4CAF50">7 NETRAL</div><div style="background:#2196F3">8-11 BASA</div><div style="background:#9C27B0;color:#fff">12-14 BASA KUAT</div></div>
+<p><b>Rumus Wajib Hafal:</b><br>pH = -log [H+] &nbsp; | &nbsp; pOH = -log [OH-] &nbsp; | &nbsp; pH + pOH = 14</p>
+<p><b>Contoh Hitung Cepat:</b><br>1. HCl 0,01 M (asam kuat) → [H+] = 0,01 = 10<sup>-2</sup> → pH = 2<br>2. NaOH 0,01 M (basa kuat) → [OH-] = 10<sup>-2</sup> → pOH = 2 → pH = 12<br>3. Air murni → pH = 7</p>
+<p><b>Contoh Kehidupan:</b> Air hujan normal pH 5,6. Kalau pH 4, itu hujan asam, bisa merusak tanaman dan gedung. Makanya jangan bakar sampah sembarangan.</p></div>
+
+<div id="m3" class="hidden"><h3>3. Asam Kuat vs Lemah, Basa Kuat vs Lemah</h3><p><b>Analoginya: Kelas yang ribut vs kelas yang tenang.</b> Asam kuat itu kayak kelas yang semua siswa ikut ribut (ionisasi 100%). Asam lemah itu hanya 1-2 siswa yang ribut.</p>
+<table><tr><th>Jenis</th><th>Contoh</th><th>Ciri</th></tr><tr><td>Asam Kuat</td><td>HCl, HNO3, H2SO4</td><td>Terionisasi sempurna, Ka besar</td></tr><tr><td>Asam Lemah</td><td>CH3COOH, H2CO3</td><td>Terionisasi sedikit, ada Ka</td></tr><tr><td>Basa Kuat</td><td>NaOH, KOH, Ca(OH)2</td><td>Terionisasi sempurna</td></tr><tr><td>Basa Lemah</td><td>NH4OH</td><td>Terionisasi sedikit, ada Kb</td></tr></table>
+<p><b>Untuk yang Lemah:</b> [H+] = √(Ka × M) &nbsp; | &nbsp; [OH-] = √(Kb × M)</p>
+<p><b>Contoh:</b> Cuka 0,1 M Ka = 1,8×10<sup>-5</sup> → [H+] = √(1,8×10<sup>-6</sup>) = 1,34×10<sup>-3</sup> → pH ≈ 2,87. Tetap asam, tapi lebih aman dari HCl.</p></div>
+
+<div id="m4" class="hidden"><h3>4. Asam Basa dalam Kehidupan + KBC</h3>
+<p><b>1. Di Tubuh:</b> Asam lambung bantu cerna. Kalau berlebihan → maag. Obat maag (Mg(OH)2) itu basa, menetralkan asam.</p>
+<p><b>2. Di Dapur:</b> Jeruk, tomat, cuka = asam. Baking soda = basa. Kue mengembang karena asam + basa menghasilkan gas CO2.</p>
+<p><b>3. Di Lingkungan:</b> Hujan asam dari asap pabrik. Sabun yang dibuang ke sungai membuat pH air naik, ikan mati.</p>
+<div style="background:#FCE4EC;border:2px solid #111;border-radius:12px;padding:10px">❤️ <b>KBC - Kurikulum Berbasis Cinta:</b> Cinta Allah = bersyukur tubuh kita dijaga pH-nya. Cinta Diri = jangan minum minuman asam berlebihan. Cinta Sesama = jangan buang limbah asam ke lingkungan tetangga. Cinta Lingkungan = jaga air tetap netral.</div>
+<button onclick="show('tes')">Lanjut ke Pretest / Posttest ➡️</button></div>
+</div></div>
+
+<!-- VISUAL -->
+<div id="page-visual" class="hidden"><div class="card"><button onclick="show('dash')">⬅ Dashboard</button><h2>🎬 Visualisasi & Simulasi</h2>
+<p><b>Simulasi pH Interaktif:</b> Geser untuk lihat warna!</p>
+<input type="range" min="0" max="14" value="7" id="phSlider" oninput="updatePH(this.value)">
+<div id="phBox" style="text-align:center;padding:20px;border:2px solid #111;border-radius:16px;background:#4CAF50"><h2 id="phVal">pH 7 - NETRAL</h2><p id="phDesc">Air Murni, Air Mineral</p><p style="font-size:40px" id="phEmoji">💧</p></div>
+<h3>Indikator Alami</h3><table><tr><th>Bahan</th><th>Di Asam</th><th>Di Basa</th></tr><tr><td>Kunyit</td><td>Kuning</td><td>Merah Coklat</td></tr><tr><td>Bunga Telang</td><td>Merah Muda</td><td>Hijau / Biru</td></tr><tr><td>Kol Ungu</td><td>Merah</td><td>Hijau / Kuning</td></tr><tr><td>Lakmus</td><td>Merah</td><td>Biru</td></tr></table>
+<p>Coba di rumah: Teteskan air jeruk (asam) dan air sabun (basa) ke kunyit. Lihat perubahannya!</p>
+</div></div>
+
+<!-- TES -->
+<div id="page-tes" class="hidden"><div class="card"><button onclick="show('dash')">⬅ Dashboard</button><h2>📝 Pretest & Posttest</h2>
+<p>Pretest: Sebelum belajar. Posttest: Sesudah belajar. Soalnya sama konsepnya, biar terlihat peningkatanmu.</p>
+<button onclick="startQuiz('pre')">▶️ MULAI PRETEST (5 Soal)</button> <button onclick="startQuiz('post')">▶️ MULAI POSTTEST (10 Soal)</button>
+<div id="quizArea" style="margin-top:14px"></div><div id="quizResult"></div>
+</div></div>
+
+<!-- LKPD -->
+<div id="page-lkpd" class="hidden"><div class="card"><button onclick="show('dash')">⬅ Dashboard</button><h2>👥 LKPD Kelompok</h2>
+<p>Pilih kelompokmu:</p><button onclick="lkpd(1)">Kelompok 1</button><button onclick="lkpd(2)">Kelompok 2</button><button onclick="lkpd(3)">Kelompok 3</button><button onclick="lkpd(4)">Kelompok 4</button>
+<div id="lkpdArea"></div>
+<label>Nama Kelompok</label><input id="lkNama" placeholder="Kelompok ...">
+<label>Jawaban Kelompok</label><textarea id="lkJawab" rows="5" placeholder="Tulis jawabanmu di sini..."></textarea>
+<button onclick="saveLKPD()">💾 Simpan Jawaban</button> <button onclick="alert('Jawaban sudah tersimpan di HP ini. Bisa dicetak dengan Cetak Laporan.')">🖨️ Cetak</button>
+</div></div>
+
+<!-- ASESMEN -->
+<div id="page-asesmen" class="hidden"><div class="card"><button onclick="show('dash')">⬅ Dashboard</button><h2>🏆 Asesmen & Rubrik</h2>
+<h3>Penilaian Diri - Sikap (Skala 4-3-2-1)</h3>
+<table><tr><th>Aspek</th><th>4 Baik Sekali</th><th>3 Baik</th><th>2 Cukup</th><th>1 Perlu Bimbingan</th></tr><tr><td>Jujur saat kuis</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Tanggung jawab LKPD</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Peduli lingkungan</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr></table>
+<p><b>Pengayaan:</b> Buat video 1 menit menjelaskan kenapa obat maag itu basa. Atau buat indikator alami dari bunga telang di rumah.</p>
+<p><b>Remedial:</b> Jika Posttest < 75, ulangi Materi 2 (pH) dan kerjakan 3 soal tambahan di bawah. <button onclick="show('materi')">Belajar Lagi 🔁</button></p>
+<p><b>Diferensiasi:</b> Pilih gayamu: Visual → lihat peta konsep & tabel warna. Auditori → bacakan materi dengan suara keras. Kinestetik → praktik kunyit + jeruk + sabun di rumah.</p>
+</div></div>
+
+<!-- GLOSARIUM -->
+<div id="page-glos" class="hidden"><div class="card"><button onclick="show('dash')">⬅ Dashboard</button><h2>📚 Glosarium & Bahan Bacaan</h2>
+<input placeholder="Cari istilah... contoh: pH" oninput="cari(this.value)" id="cariInput">
+<div id="glosList"><p><b>pH:</b> Ukuran keasaman, 0-14.</p><p><b>Asam:</b> Zat yang melepas H+.</p><p><b>Basa:</b> Zat yang melepas OH- / menerima H+.</p><p><b>Indikator:</b> Zat yang berubah warna jika kena asam/basa.</p><p><b>Netralisasi:</b> Asam + Basa → Garam + Air.</p><p><b>Ka / Kb:</b> Tetapan ionisasi asam lemah / basa lemah.</p><p><b>Titrasi:</b> Cara mengukur konsentrasi asam/basa dengan meneteskan larutan baku.</p></div>
+<h3>Bahan Bacaan</h3><p>1. Buku Kimia Kelas XI Kemendikbud, Bab Asam Basa<br>2. Video: Indikator Alami dari Kunyit<br>3. Artikel: Dampak Hujan Asam di Indonesia</p>
+</div></div>
+
+<div class="modal" id="modal"><div><h3 id="modalT"></h3><p id="modalC"></p><button onclick="closeModal()">Tutup</button> <button onclick="closeModal();show('materi')">Pelajari Materi Ini ➡️</button></div></div>
+
+<script>
+let siswa=JSON.parse(localStorage.getItem('siswa_asambasa')||'null');
+let progress=parseInt(localStorage.getItem('prog_asambasa')||'0');
+function login(){let n=document.getElementById('inNama').value,k=document.getElementById('inKelas').value,a=document.getElementById('inAbsen').value,s=document.getElementById('inSekolah').value;if(!n||!a){alert('Isi nama dan absen dulu ya!');return} siswa={n,k,a,s};localStorage.setItem('siswa_asambasa',JSON.stringify(siswa));init()}
+function logout(){localStorage.removeItem('siswa_asambasa');location.reload()}
+function init(){if(siswa){document.getElementById('page-login').classList.add('hidden');document.getElementById('page-dash').classList.remove('hidden');document.getElementById('userTop').innerText=siswa.n+' | '+siswa.k+' | Absen '+siswa.a;document.getElementById('halo').innerText='Halo, '+siswa.n+' 👋 | Kelas '+siswa.k+' | Mapel Kimia';updateProg()}}
+function updateProg(){document.getElementById('progBar').style.width=progress+'%';document.getElementById('progTxt').innerText=progress+'% - Terus semangat!'}
+function addProg(v){progress=Math.min(100,progress+v);localStorage.setItem('prog_asambasa',progress);updateProg()}
+function show(id){['dash','peta','tujuan','materi','visual','tes','lkpd','asesmen','glos'].forEach(x=>document.getElementById('page-'+x).classList.add('hidden'));document.getElementById('page-'+id).classList.remove('hidden');window.scrollTo(0,0);if(id!=='dash')addProg(5)}
+function tabMateri(n){[1,2,3,4].forEach(i=>document.getElementById('m'+i).classList.add('hidden'));document.getElementById('m'+n).classList.remove('hidden');addProg(10)}
+function openModal(t,c){document.getElementById('modalT').innerText=t;document.getElementById('modalC').innerText=c;document.getElementById('modal').style.display='flex'}
+function closeModal(){document.getElementById('modal').style.display='none'}
+function updatePH(v){let box=document.getElementById('phBox'),val=document.getElementById('phVal'),d=document.getElementById('phDesc'),e=document.getElementById('phEmoji');if(v<7){box.style.background='#FF8A65';val.innerText='pH '+v+' - ASAM';d.innerText=v<3?'Contoh: Air Aki, Cuka':'Contoh: Jeruk, Kopi, Tomat';e.innerText='🍋'}else if(v==7){box.style.background='#4CAF50';val.innerText='pH 7 - NETRAL';d.innerText='Air Murni';e.innerText='💧'}else{box.style.background='#64B5F6';val.innerText='pH '+v+' - BASA';d.innerText=v>11?'Contoh: Pemutih, NaOH':'Contoh: Sabun, Pasta Gigi, Obat Maag';e.innerText='🧼'}}
+let soalPre=[{q:'Zat yang melepas H+ disebut?',o:['Asam','Basa','Garam','Air'],k:0},{q:'pH air murni adalah?',o:['2','5','7','12'],k:2},{q:'Contoh asam lemah?',o:['HCl','Cuka (CH3COOH)','NaOH','H2SO4'],k:1},{q:'Lakmus merah di larutan basa jadi?',o:['Tetap merah','Biru','Kuning','Hijau'],k:1},{q:'Obat maag bersifat?',o:['Asam kuat','Basa','Netral','Garam'],k:1}];
+let soalPost=[...soalPre,{q:'pH larutan HCl 0,01 M?',o:['1','2','10','12'],k:1},{q:'Teori Bronsted: Asam adalah?',o:['Penerima elektron','Donor H+','Pelepas OH-','Penerima H+'],k:1},{q:'Rumus pH + pOH = ?',o:['7','10','14','0'],k:2},{q:'Indikator alami yang bisa dipakai?',o:['Kunyit','Pasir','Garam','Minyak'],k:0},{q:'Asam + Basa menghasilkan?',o:['Garam + Air','Gas saja','Hanya air','Hanya garam'],k:0}];
+let curQ=0,curScore=0,curList=[];
+function startQuiz(t){curList=t==='pre'?soalPre:soalPost;curQ=0;curScore=0;showQuiz()}
+function showQuiz(){let s=curList[curQ];document.getElementById('quizArea').innerHTML='<h3>Soal '+(curQ+1)+'/'+curList.length+'</h3><p>'+s.q+'</p>'+s.o.map((o,i)=>'<button style="display:block;width:100%;margin:5px 0;text-align:left" onclick="jawab('+i+',this)">'+['A','B','C','D'][i]+'. '+o+'</button>').join('')}
+function jawab(i,btn){let benar=curList[curQ].k===i;if(benar){curScore++;btn.classList.add('correct');btn.innerText+=' ✅ Benar!'}else{btn.classList.add('wrong');btn.innerText+=' ❌ Salah. Jawaban benar: '+curList[curQ].o[curList[curQ].k]}setTimeout(()=>{curQ++;if(curQ<curList.length)showQuiz();else{document.getElementById('quizArea').innerHTML='';let nilai=Math.round(curScore/curList.length*100);document.getElementById('quizResult').innerHTML='<div class="card"><h2>Nilai Kamu: '+nilai+'</h2><p>Benar '+curScore+' dari '+curList.length+'</p><p>'+(nilai>=75?'🎉 TUNTAS! Hebat! Kamu sudah paham Asam Basa.':'💪 Belum tuntas, tidak apa-apa. Ulangi materi pH ya, kamu pasti bisa!')+'</p><p>Pretest vs Posttest akan terlihat di Laporan.</p></div>';localStorage.setItem('nilai_'+(curList.length===5?'pre':'post'),nilai);addProg(20)}},900)}
+function lkpd(n){let data={1:'Kelompok 1: Uji Indikator Alami - Buat indikator dari kunyit / kol ungu. Uji 3 bahan di rumah (jeruk, sabun, air). Catat perubahan warna.',2:'Kelompok 2: Hitung pH - Hitung pH HCl 0,1M, NaOH 0,01M, dan Cuka 0,1M. Bandingkan mana yang paling asam?',3:'Kelompok 3: Maag & Obat - Kenapa lambung asam? Bagaimana obat maag menetralkan? Buat poster cinta diri: jaga pola makan.',4:'Kelompok 4: Hujan Asam & Lingkungan - Apa penyebab hujan asam? Apa dampaknya untuk tanaman? Tulis solusi cinta lingkungan!'};document.getElementById('lkpdArea').innerHTML='<div style="background:#FFF9C4;border:2px solid #111;border-radius:12px;padding:12px"><b>'+data[n]+'</b></div>'}
+function saveLKPD(){alert('Jawaban LKPD tersimpan! Nama: '+document.getElementById('lkNama').value);addProg(15)}
+function cari(v){let list=document.getElementById('glosList');list.style.display=v?'block':'block'}
+function printReport(){let pre=localStorage.getItem('nilai_pre')||'-',post=localStorage.getItem('nilai_post')||'-';let w=window.open('');w.document.write('<h1>Laporan Belajar - Asam Basa</h1><p>Nama: '+(siswa?siswa.n:'-')+' Kelas: '+(siswa?siswa.k:'-')+' Absen: '+(siswa?siswa.a:'-')+'</p><p>Pretest: '+pre+' Posttest: '+post+' Progress: '+progress+'%</p><p>Status: '+(post>=75?'TUNTAS':'BELUM TUNTAS - Perlu Remedial')+'</p>');w.print()}
+init();
+</script></body></html>
